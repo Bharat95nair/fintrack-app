@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── DARK THEME (default) ── */
+:root {
+  --bg:#0d0f14; --surface:#13161e; --surface2:#1a1e2a; --surface3:#212636;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
+  --text:#e8eaf2; --muted:#5c6278; --subtle:#8b92a9;
+  --accent:#7c6af7; --accent-light:#9b8ffa; --accent-glow:rgba(124,106,247,0.18);
+  --green:#3dd68c; --green-bg:rgba(61,214,140,0.1);
+  --red:#f56565; --red-bg:rgba(245,101,101,0.1);
+  --amber:#f6ad55; --amber-bg:rgba(246,173,85,0.1);
+  --blue:#63b3ed; --blue-bg:rgba(99,179,237,0.1);
+  --shadow:0 4px 24px rgba(0,0,0,0.4);
+  --radius:16px; --radius-sm:10px; --radius-xs:6px;
+  --sidebar-w:240px; --font:'Plus Jakarta Sans',sans-serif; --mono:'JetBrains Mono',monospace;
+  color-scheme: dark;
+}
+
+/* ── LIGHT THEME ── */
+[data-theme="light"] {
+  --bg:#f0f2f8; --surface:#ffffff; --surface2:#f5f7fc; --surface3:#eceef5;
+  --border:rgba(0,0,0,0.08); --border2:rgba(0,0,0,0.14);
+  --text:#0f1117; --muted:#9299b0; --subtle:#5c6278;
+  --accent:#6457e8; --accent-light:#7c6af7; --accent-glow:rgba(100,87,232,0.12);
+  --green:#16a34a; --green-bg:rgba(22,163,74,0.08);
+  --red:#dc2626; --red-bg:rgba(220,38,38,0.08);
+  --amber:#d97706; --amber-bg:rgba(217,119,6,0.08);
+  --blue:#2563eb; --blue-bg:rgba(37,99,235,0.08);
+  --shadow:0 4px 24px rgba(0,0,0,0.08);
+  color-scheme: light;
+}
+
+body {
+  font-family:var(--font); background:var(--bg); color:var(--text);
+  min-height:100vh; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  transition: background .25s, color .25s;
+}
+input,select,textarea,button { font-family:var(--font); }
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── PAGE TRANSITIONS ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+@keyframes slideInLeft {
+  from { opacity:0; transform:translateX(-20px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity:0; transform:scale(0.95); }
+  to   { opacity:1; transform:scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.page-enter { animation: fadeUp .3s ease both; }
+.stagger-1 { animation: fadeUp .35s .05s ease both; }
+.stagger-2 { animation: fadeUp .35s .1s  ease both; }
+.stagger-3 { animation: fadeUp .35s .15s ease both; }
+.stagger-4 { animation: fadeUp .35s .2s  ease both; }
